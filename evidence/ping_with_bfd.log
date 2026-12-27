@@ -1,0 +1,30 @@
+[03:49:06] PING 172.16.2.10 (172.16.2.10): 56 data bytes
+[03:49:06] 64 bytes from 172.16.2.10: seq=0 ttl=61 time=0.706 ms
+[03:49:07] 64 bytes from 172.16.2.10: seq=1 ttl=61 time=1.431 ms
+[03:49:08] 64 bytes from 172.16.2.10: seq=2 ttl=61 time=1.414 ms
+[03:49:09] 64 bytes from 172.16.2.10: seq=3 ttl=61 time=1.109 ms
+[03:49:10] 64 bytes from 172.16.2.10: seq=4 ttl=61 time=1.765 ms
+[03:49:11] 64 bytes from 172.16.2.10: seq=5 ttl=61 time=2.188 ms
+[03:49:12] 64 bytes from 172.16.2.10: seq=6 ttl=61 time=0.959 ms
+[03:49:13] 64 bytes from 172.16.2.10: seq=7 ttl=61 time=1.689 ms
+[03:49:14] 64 bytes from 172.16.2.10: seq=8 ttl=61 time=1.690 ms
+[03:49:15] 64 bytes from 172.16.2.10: seq=9 ttl=61 time=1.460 ms
+[03:49:16] 64 bytes from 172.16.2.10: seq=10 ttl=61 time=1.629 ms
+[03:49:17] 64 bytes from 172.16.2.10: seq=11 ttl=61 time=0.529 ms
+[03:49:18] 64 bytes from 172.16.2.10: seq=12 ttl=61 time=0.863 ms
+[03:49:19] 64 bytes from 172.16.2.10: seq=13 ttl=61 time=1.177 ms
+[03:49:20] 64 bytes from 172.16.2.10: seq=14 ttl=61 time=1.754 ms
+[03:49:21] 64 bytes from 172.16.2.10: seq=15 ttl=61 time=1.927 ms
+[03:49:22] 64 bytes from 172.16.2.10: seq=16 ttl=61 time=1.013 ms
+[03:49:23] 64 bytes from 172.16.2.10: seq=17 ttl=61 time=0.957 ms
+[03:49:24] 64 bytes from 172.16.2.10: seq=18 ttl=61 time=0.962 ms
+[03:49:25] 64 bytes from 172.16.2.10: seq=19 ttl=61 time=0.622 ms
+[03:49:26] 64 bytes from 172.16.2.10: seq=20 ttl=61 time=0.952 ms
+[03:49:27] 64 bytes from 172.16.2.10: seq=21 ttl=61 time=0.783 ms
+[03:49:28] 64 bytes from 172.16.2.10: seq=22 ttl=61 time=0.848 ms
+[03:49:29] 64 bytes from 172.16.2.10: seq=23 ttl=61 time=1.025 ms
+[03:49:30] 64 bytes from 172.16.2.10: seq=24 ttl=61 time=0.583 ms
+[03:49:30] 
+[03:49:30] --- 172.16.2.10 ping statistics ---
+[03:49:30] 25 packets transmitted, 25 packets received, 0% packet loss
+[03:49:30] round-trip min/avg/max = 0.529/1.201/2.188 ms

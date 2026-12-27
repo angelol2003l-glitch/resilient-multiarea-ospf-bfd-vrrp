@@ -1,0 +1,33 @@
+[03:47:30] PING 172.16.2.10 (172.16.2.10): 56 data bytes
+[03:47:30] 64 bytes from 172.16.2.10: seq=0 ttl=61 time=2.354 ms
+[03:47:31] 64 bytes from 172.16.2.10: seq=1 ttl=61 time=1.544 ms
+[03:47:32] 64 bytes from 172.16.2.10: seq=2 ttl=61 time=1.210 ms
+[03:47:33] 64 bytes from 172.16.2.10: seq=3 ttl=61 time=1.428 ms
+[03:47:34] 64 bytes from 172.16.2.10: seq=4 ttl=61 time=1.728 ms
+[03:47:35] 64 bytes from 172.16.2.10: seq=5 ttl=61 time=1.042 ms
+[03:48:08] 64 bytes from 172.16.2.10: seq=38 ttl=61 time=1.535 ms
+[03:48:09] 64 bytes from 172.16.2.10: seq=39 ttl=61 time=2.043 ms
+[03:48:10] 64 bytes from 172.16.2.10: seq=40 ttl=61 time=1.226 ms
+[03:48:11] 64 bytes from 172.16.2.10: seq=41 ttl=61 time=1.178 ms
+[03:48:12] 64 bytes from 172.16.2.10: seq=42 ttl=61 time=0.829 ms
+[03:48:13] 64 bytes from 172.16.2.10: seq=43 ttl=61 time=1.446 ms
+[03:48:14] 64 bytes from 172.16.2.10: seq=44 ttl=61 time=1.377 ms
+[03:48:15] 64 bytes from 172.16.2.10: seq=45 ttl=61 time=1.982 ms
+[03:48:16] 64 bytes from 172.16.2.10: seq=46 ttl=61 time=1.713 ms
+[03:48:17] 64 bytes from 172.16.2.10: seq=47 ttl=61 time=1.542 ms
+[03:48:18] 64 bytes from 172.16.2.10: seq=48 ttl=61 time=0.970 ms
+[03:48:19] 64 bytes from 172.16.2.10: seq=49 ttl=61 time=1.542 ms
+[03:48:20] 64 bytes from 172.16.2.10: seq=50 ttl=61 time=1.858 ms
+[03:48:21] 64 bytes from 172.16.2.10: seq=51 ttl=61 time=1.224 ms
+[03:48:22] 64 bytes from 172.16.2.10: seq=52 ttl=61 time=1.834 ms
+[03:48:23] 64 bytes from 172.16.2.10: seq=53 ttl=61 time=1.565 ms
+[03:48:24] 64 bytes from 172.16.2.10: seq=54 ttl=61 time=1.183 ms
+[03:48:25] 64 bytes from 172.16.2.10: seq=55 ttl=61 time=1.817 ms
+[03:48:26] 64 bytes from 172.16.2.10: seq=56 ttl=61 time=1.351 ms
+[03:48:27] 64 bytes from 172.16.2.10: seq=57 ttl=61 time=1.519 ms
+[03:48:28] 64 bytes from 172.16.2.10: seq=58 ttl=61 time=1.406 ms
+[03:48:29] 64 bytes from 172.16.2.10: seq=59 ttl=61 time=1.866 ms
+[03:48:30] 
+[03:48:30] --- 172.16.2.10 ping statistics ---
+[03:48:30] 60 packets transmitted, 28 packets received, 53% packet loss
+[03:48:30] round-trip min/avg/max = 0.829/1.511/2.354 ms
