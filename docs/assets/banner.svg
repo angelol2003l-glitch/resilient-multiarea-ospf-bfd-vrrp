@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="resilient-multiarea-ospf-bfd-vrrp banner">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d1117"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#22c55e"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+    <radialGradient id="glowCore" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#1e293b" stroke-width="1" opacity="0.55"/>
+    </pattern>
+  </defs>
+
+  <!-- Base -->
+  <rect width="1200" height="320" rx="14" fill="url(#bg)"/>
+  <rect width="1200" height="320" rx="14" fill="url(#grid)"/>
+  <rect width="1200" height="320" rx="14" fill="none" stroke="#30363d" stroke-width="1.5"/>
+
+  <!-- Top accent bar -->
+  <rect x="0" y="0" width="1200" height="4" rx="2" fill="url(#accent)"/>
+
+  <!-- Ambient glow behind schematic -->
+  <ellipse cx="930" cy="160" rx="230" ry="130" fill="url(#glowCore)"/>
+
+  <!-- Left typography block -->
+  <g transform="translate(56, 66)">
+    <rect x="0" y="0" width="234" height="26" rx="13" fill="#161b22" stroke="#30363d"/>
+    <circle cx="14" cy="13" r="4.5" fill="#22c55e"/>
+    <text x="27" y="17.5" fill="#9ca3af" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" letter-spacing="0.4">GNS3 LAB  •  8 FRR ROUTERS</text>
+
+    <text x="0" y="76" fill="#f0f6fc" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="37" font-weight="700" letter-spacing="-0.8">
+      resilient-multiarea-
+    </text>
+    <text x="0" y="118" fill="#38bdf8" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="37" font-weight="700" letter-spacing="-0.8">
+      ospf-bfd-vrrp
+    </text>
+
+    <text x="0" y="158" fill="#94a3b8" font-family="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif" font-size="15.5">
+      8-Router Multi-Area OSPF | BFD 300 ms | keepalived VRRP | Prometheus + Grafana
+    </text>
+
+    <!-- Metric chips -->
+    <g transform="translate(0, 182)" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12">
+      <rect x="0" y="0" width="128" height="28" rx="6" fill="#0f291e" stroke="#22c55e" stroke-opacity="0.5"/>
+      <text x="64" y="18.5" text-anchor="middle" fill="#86efac">20/20 OSPF Full</text>
+
+      <rect x="138" y="0" width="118" height="28" rx="6" fill="#0c2438" stroke="#38bdf8" stroke-opacity="0.5"/>
+      <text x="197" y="18.5" text-anchor="middle" fill="#7dd3fc">20/20 BFD up</text>
+
+      <rect x="266" y="0" width="124" height="28" rx="6" fill="#231c36" stroke="#a78bfa" stroke-opacity="0.5"/>
+      <text x="328" y="18.5" text-anchor="middle" fill="#c4b5fd">18/18 Prom up</text>
+
+      <rect x="400" y="0" width="122" height="28" rx="6" fill="#2d1f0d" stroke="#f59e0b" stroke-opacity="0.5"/>
+      <text x="461" y="18.5" text-anchor="middle" fill="#fcd34d">~300 ms failover</text>
+    </g>
+  </g>
+
+  <!-- Right network topology schematic -->
+  <g transform="translate(690, 26)">
+    <!-- Stub zone Area 10 -->
+    <rect x="14" y="48" width="96" height="168" rx="10" fill="#1e293b" fill-opacity="0.35" stroke="#a78bfa" stroke-opacity="0.45" stroke-dasharray="4 4"/>
+    <text x="62" y="40" text-anchor="middle" fill="#c4b5fd" font-family="ui-monospace, monospace" font-size="10.5">AREA 10 STUB</text>
+
+    <!-- Core zone Area 0 -->
+    <rect x="144" y="34" width="182" height="196" rx="12" fill="#0c4a6e" fill-opacity="0.18" stroke="#38bdf8" stroke-opacity="0.55" stroke-dasharray="5 4"/>
+    <text x="235" y="26" text-anchor="middle" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="10.5">AREA 0 BACKBONE • MD5 • ECMP</text>
+
+    <!-- Stub zone Area 20 -->
+    <rect x="360" y="48" width="96" height="168" rx="10" fill="#1e293b" fill-opacity="0.35" stroke="#22c55e" stroke-opacity="0.45" stroke-dasharray="4 4"/>
+    <text x="408" y="40" text-anchor="middle" fill="#86efac" font-family="ui-monospace, monospace" font-size="10.5">AREA 20 STUB</text>
+
+    <!-- Links: Area 10 <-> Core -->
+    <line x1="62" y1="90" x2="184" y2="82" stroke="#64748b" stroke-width="2"/>
+    <line x1="62" y1="174" x2="184" y2="182" stroke="#64748b" stroke-width="2"/>
+    <line x1="62" y1="90" x2="62" y2="174" stroke="#a78bfa" stroke-width="2" stroke-dasharray="3 3"/>
+
+    <!-- Links: Core ring -->
+    <line x1="184" y1="82" x2="286" y2="82" stroke="#38bdf8" stroke-width="2.6"/>
+    <line x1="286" y1="82" x2="286" y2="182" stroke="#38bdf8" stroke-width="2.6"/>
+    <line x1="286" y1="182" x2="184" y2="182" stroke="#38bdf8" stroke-width="2.6"/>
+    <line x1="184" y1="182" x2="184" y2="82" stroke="#38bdf8" stroke-width="2.6"/>
+
+    <!-- Links: Core <-> Area 20 -->
+    <line x1="286" y1="82" x2="408" y2="90" stroke="#64748b" stroke-width="2"/>
+    <line x1="286" y1="182" x2="408" y2="174" stroke="#64748b" stroke-width="2"/>
+    <line x1="408" y1="90" x2="408" y2="174" stroke="#22c55e" stroke-width="2" stroke-dasharray="3 3"/>
+
+    <!-- OOB dashed bus to Ubuntu-Monitor -->
+    <line x1="62" y1="248" x2="408" y2="248" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 4" opacity="0.7"/>
+    <line x1="235" y1="230" x2="235" y2="248" stroke="#f59e0b" stroke-width="1.5" opacity="0.7"/>
+
+    <!-- Edge West nodes -->
+    <circle cx="62" cy="90" r="18" fill="#1e1b4b" stroke="#a78bfa" stroke-width="2.2"/>
+    <text x="62" y="94" text-anchor="middle" fill="#e9d5ff" font-family="ui-monospace, monospace" font-size="10" font-weight="700">EW1</text>
+    <circle cx="62" cy="174" r="18" fill="#1e1b4b" stroke="#a78bfa" stroke-width="1.8" stroke-opacity="0.8"/>
+    <text x="62" y="178" text-anchor="middle" fill="#e9d5ff" font-family="ui-monospace, monospace" font-size="10" font-weight="700">EW2</text>
+    <text x="62" y="135" text-anchor="middle" fill="#c4b5fd" font-family="ui-monospace, monospace" font-size="9">VRRP .1</text>
+
+    <!-- Core ABR nodes -->
+    <circle cx="184" cy="82" r="21" fill="#082f49" stroke="#38bdf8" stroke-width="2.5"/>
+    <text x="184" y="86" text-anchor="middle" fill="#f0f9ff" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">R1</text>
+    <circle cx="286" cy="82" r="21" fill="#082f49" stroke="#38bdf8" stroke-width="2.5"/>
+    <text x="286" y="86" text-anchor="middle" fill="#f0f9ff" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">R2</text>
+    <circle cx="286" cy="182" r="21" fill="#082f49" stroke="#38bdf8" stroke-width="2.5"/>
+    <text x="286" y="186" text-anchor="middle" fill="#f0f9ff" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">R3</text>
+    <circle cx="184" cy="182" r="21" fill="#082f49" stroke="#38bdf8" stroke-width="2.5"/>
+    <text x="184" y="186" text-anchor="middle" fill="#f0f9ff" font-family="ui-monospace, monospace" font-size="11.5" font-weight="700">R4</text>
+    <text x="235" y="135" text-anchor="middle" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="9.5">BFD 100×3</text>
+
+    <!-- Edge East nodes -->
+    <circle cx="408" cy="90" r="18" fill="#052e16" stroke="#22c55e" stroke-width="2.2"/>
+    <text x="408" y="94" text-anchor="middle" fill="#dcfce7" font-family="ui-monospace, monospace" font-size="10" font-weight="700">EE1</text>
+    <circle cx="408" cy="174" r="18" fill="#052e16" stroke="#22c55e" stroke-width="1.8" stroke-opacity="0.8"/>
+    <text x="408" y="178" text-anchor="middle" fill="#dcfce7" font-family="ui-monospace, monospace" font-size="10" font-weight="700">EE2</text>
+    <text x="408" y="135" text-anchor="middle" fill="#86efac" font-family="ui-monospace, monospace" font-size="9">VRRP .1</text>
+
+    <!-- Monitoring pill -->
+    <rect x="116" y="238" width="238" height="26" rx="13" fill="#1c1917" stroke="#f59e0b" stroke-opacity="0.7"/>
+    <circle cx="131" cy="251" r="4" fill="#f59e0b"/>
+    <text x="242" y="255" text-anchor="middle" fill="#fde68a" font-family="ui-monospace, monospace" font-size="10">OOB • Ubuntu-Monitor (Prom / Grafana)</text>
+  </g>
+</svg>
