@@ -1,0 +1,90 @@
+$ vtysh -c 'show ip ospf neighbor'  # R1 (Core ABR Oeste-1)
+
+Neighbor ID     Pri State           Up Time         Dead Time Address         Interface                        RXmtL RqstL DBsmL
+10.255.0.2        1 Full/-          29.275s           36.333s 10.0.12.2       eth0:10.0.12.1                       0     0     0
+10.255.0.4        1 Full/-          29.273s           36.634s 10.0.41.1       eth1:10.0.41.2                       0     0     0
+10.255.10.1       1 Full/-          29.273s           36.756s 10.10.1.2       eth2:10.10.1.1                       0     0     0
+
+
+$ vtysh -c 'show bfd peers brief'  # R1
+Session count: 3
+SessionId  LocalAddress                             PeerAddress                             Status         
+=========  ============                             ===========                             ======         
+52963370   0.0.0.0                                  10.10.1.2                               up             
+1621314240 0.0.0.0                                  10.0.41.1                               up             
+1055641901 0.0.0.0                                  10.0.12.2                               up             
+
+$ vtysh -c 'show ip route ospf'  # R1 (ECMP + Area 10/20 summarization)
+Codes: K - kernel route, C - connected, L - local, S - static,
+       R - RIP, O - OSPF, I - IS-IS, B - BGP, E - EIGRP, N - NHRP,
+       T - Table, v - VNC, V - VNC-Direct, A - Babel, F - PBR,
+       f - OpenFabric, t - Table-Direct,
+       > - selected route, * - FIB route, q - queued, r - rejected, b - backup
+       t - trapped, o - offload failure
+
+O   10.0.12.0/30 [110/10] is directly connected, eth0, weight 1, 00:00:50
+O>* 10.0.23.0/30 [110/20] via 10.0.12.2, eth0, weight 1, 00:00:25
+O>* 10.0.34.0/30 [110/20] via 10.0.41.1, eth1, weight 1, 00:00:25
+O   10.0.41.0/30 [110/10] is directly connected, eth1, weight 1, 00:00:50
+O>* 10.10.0.0/16 [110/0] unreachable (blackhole), weight 1, 00:00:04
+O   10.10.1.0/30 [110/10] is directly connected, eth2, weight 1, 00:00:50
+O>* 10.10.2.0/30 [110/30] via 10.10.1.2, eth2, weight 1, 00:00:09
+O>* 10.10.12.0/30 [110/20] via 10.10.1.2, eth2, weight 1, 00:00:25
+O>* 10.20.0.0/16 [110/40] via 10.0.12.2, eth0, weight 1, 00:00:04
+O   10.255.0.1/32 [110/0] is directly connected, lo, weight 1, 00:00:50
+O>* 10.255.0.2/32 [110/10] via 10.0.12.2, eth0, weight 1, 00:00:25
+O>* 10.255.0.3/32 [110/20] via 10.0.12.2, eth0, weight 1, 00:00:19
+  *                        via 10.0.41.1, eth1, weight 1, 00:00:19
+O>* 10.255.0.4/32 [110/10] via 10.0.41.1, eth1, weight 1, 00:00:25
+O>* 10.255.10.1/32 [110/10] via 10.10.1.2, eth2, weight 1, 00:00:25
+O>* 10.255.10.2/32 [110/20] via 10.10.1.2, eth2, weight 1, 00:00:09
+O>* 10.255.20.1/32 [110/20] via 10.0.12.2, eth0, weight 1, 00:00:09
+O>* 10.255.20.2/32 [110/30] via 10.0.12.2, eth0, weight 1, 00:00:04
+  *                         via 10.0.41.1, eth1, weight 1, 00:00:04
+O>* 172.16.10.0/24 [110/20] via 10.10.1.2, eth2, weight 1, 00:00:25
+O>* 172.16.20.0/24 [110/30] via 10.0.12.2, eth0, weight 1, 00:00:09
+
+$ vtysh -c 'show ip ospf interface eth0'  # R1 (MD5 auth + BFD 300ms)
+eth0 is up
+  ifindex 7, MTU 1500 bytes, BW 10000 Mbit <UP,LOWER_UP,BROADCAST,RUNNING,MULTICAST>
+  Internet Address 10.0.12.1/30, Broadcast 10.0.12.3, Area 0.0.0.0
+  MTU mismatch detection: enabled
+  Router ID 10.255.0.1, Network Type POINTOPOINT, Cost: 10
+  Transmit Delay is 1 sec, State Point-To-Point, Priority 1
+  No backup designated router on this network
+  Multicast group memberships: OSPFAllRouters
+  Timer intervals configured, Hello 10s, Dead 40s, Wait 40s, Retransmit 5
+    Hello due in 0.546s
+  Neighbor Count is 1, Adjacent neighbor count is 1
+  Graceful Restart hello delay: 10s
+  BFD: Detect Multiplier: 3, Min Rx interval: 300, Min Tx interval: 300
+  Cryptographic authentication enabled
+  Algorithm:MD5
+  LSA retransmissions: 1
+
+
+$ ip -4 addr show dev eth2  # EDGE-W1 (MASTER) vs EDGE-W2 (BACKUP)
+[EDGE-W1]
+    inet 172.16.10.2/24 brd 172.16.10.255 scope global eth2
+    inet 172.16.10.1/24 scope global secondary eth2
+[EDGE-W2]
+    inet 172.16.10.3/24 brd 172.16.10.255 scope global eth2
+
+$ ping -c 4 172.16.20.10  # H-WEST -> H-EAST
+PING 172.16.20.10 (172.16.20.10): 56 data bytes
+64 bytes from 172.16.20.10: seq=0 ttl=60 time=1.631 ms
+64 bytes from 172.16.20.10: seq=1 ttl=60 time=1.945 ms
+64 bytes from 172.16.20.10: seq=2 ttl=60 time=2.127 ms
+64 bytes from 172.16.20.10: seq=3 ttl=60 time=1.909 ms
+
+--- 172.16.20.10 ping statistics ---
+4 packets transmitted, 4 packets received, 0% packet loss
+round-trip min/avg/max = 1.631/1.903/2.127 ms
+
+$ traceroute -n 172.16.20.10  # H-WEST -> H-EAST
+traceroute to 172.16.20.10 (172.16.20.10), 30 hops max, 46 byte packets
+ 1  172.16.10.2  0.006 ms  0.005 ms  0.297 ms
+ 2  10.10.1.1  0.730 ms  0.319 ms  0.665 ms
+ 3  10.0.12.2  0.420 ms  1.448 ms  0.748 ms
+ 4  10.20.1.2  0.533 ms  0.529 ms  0.566 ms
+ 5  172.16.20.10  1.563 ms  1.327 ms  0.915 ms

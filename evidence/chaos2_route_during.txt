@@ -1,0 +1,6 @@
+=== R1 ROUTE DURING R2 FAILURE ===
+Routing entry for 172.16.20.0/24
+  Known via "ospf", distance 110, metric 40, best
+  Last update 00:00:04 ago
+  * 10.0.41.1, via eth1, weight 1
+

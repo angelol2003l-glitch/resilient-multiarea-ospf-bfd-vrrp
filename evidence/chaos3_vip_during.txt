@@ -1,0 +1,6 @@
+=== VIP OWNERSHIP DURING EDGE-W1 FAILURE ===
+EDGE-W1:
+    inet 172.16.10.2/24 brd 172.16.10.255 scope global eth2
+EDGE-W2:
+    inet 172.16.10.3/24 brd 172.16.10.255 scope global eth2
+    inet 172.16.10.1/24 scope global secondary eth2
