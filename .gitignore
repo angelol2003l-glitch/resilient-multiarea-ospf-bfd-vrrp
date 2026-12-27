@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Environment and secrets
+.env
+*.pem
+*.key
+*password*.txt
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Temporary files and captures
+*.tmp
+*.bak
+*.pcap
+*.pcapng
+.playwright-mcp/
