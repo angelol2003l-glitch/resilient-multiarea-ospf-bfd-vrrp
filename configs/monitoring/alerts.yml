@@ -1,0 +1,43 @@
+groups:
+  - name: frr-resilience-alerts
+    interval: 2s
+    rules:
+      - alert: BFDPeerDown
+        expr: frr_bfd_peer_state{job="frr-fabric"} == 0
+        for: 4s
+        labels:
+          severity: critical
+          layer: control-plane
+        annotations:
+          summary: "BFD peer down on {{ $labels.router }} ({{ $labels.iface }})"
+          description: "BFD session to {{ $labels.peer }} on {{ $labels.router }} is DOWN."
+
+      - alert: OSPFNeighborLost
+        expr: (sum by (router, role) (frr_ospf_neighbors{job="frr-fabric", role="core-abr"}) < 3) or (sum by (router, role) (frr_ospf_neighbors{job="frr-fabric", role=~"edge-.*"}) < 2)
+        for: 4s
+        labels:
+          severity: critical
+          layer: routing
+        annotations:
+          summary: "OSPF neighbor lost on {{ $labels.router }}"
+          description: "Router {{ $labels.router }} has only {{ $value }} OSPF neighbors."
+
+      - alert: RouterDown
+        expr: up{job="frr-fabric"} == 0
+        for: 4s
+        labels:
+          severity: critical
+          layer: availability
+        annotations:
+          summary: "Router {{ $labels.router }} unreachable via frr_exporter"
+          description: "Target {{ $labels.instance }} failed Prometheus scrape."
+
+      - alert: EndpointUnreachable
+        expr: probe_success{job="blackbox-icmp"} == 0
+        for: 4s
+        labels:
+          severity: warning
+          layer: reachability
+        annotations:
+          summary: "ICMP probe failed for {{ $labels.instance }}"
+          description: "Blackbox ICMP probe to {{ $labels.instance }} is failing."
